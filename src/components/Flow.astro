@@ -1,0 +1,22 @@
+---
+// A left-to-right strip of labelled steps, e.g. "Catalog → Embeddings → Index".
+interface Props {
+  steps: string[];
+  large?: boolean;
+  label?: string;
+}
+
+const { steps, large = false, label = 'How data flows' } = Astro.props;
+---
+
+{
+  steps.length > 0 && (
+    <ol class:list={['flow', { 'is-large': large }]} aria-label={label}>
+      {steps.map((step) => (
+        <li>
+          <span class="flow-node">{step}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}

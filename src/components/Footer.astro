@@ -1,0 +1,19 @@
+---
+import { profile } from '../data/profile';
+
+// Stamped at build time, so it changes every time you redeploy.
+const built = new Date();
+const year = built.getFullYear();
+const updated = built.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p style="margin: 0">© {year} {profile.name} · Updated {updated}</p>
+    <ul class="footer-links">
+      <li><a href={profile.links.github} rel="me noopener" target="_blank">GitHub</a></li>
+      <li><a href={profile.links.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
+      <li><a href={`mailto:${profile.email}`}>Email</a></li>
+    </ul>
+  </div>
+</footer>

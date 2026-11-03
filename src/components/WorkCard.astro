@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Flow from './Flow.astro';
+import Icon from './Icon.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  lead?: boolean;
+}
+
+const { entry, lead = false } = Astro.props;
+const { title, summary, period, role, status, flow, impact, tech } = entry.data;
+const maxTech = lead ? 9 : 6;
+const shownTech = tech.slice(0, maxTech);
+const hiddenTech = tech.length - shownTech.length;
+---
+
+<article class:list={['work-card', { 'is-lead': lead }]}>
+  <div class="work-top">
+    <span class="work-period">{period}</span>
+    <StatusBadge status={status} />
+  </div>
+  <h3><a href={`/work/${entry.id}/`}>{title}</a></h3>
+  <p class="work-role">{role}</p>
+  <p class="work-summary">{summary}</p>
+  <Flow steps={flow} />
+  {
+    impact[0] && (
+      <p class="work-impact">
+        <Icon name="check" size={16} />
+        <span>{impact[0]}</span>
+      </p>
+    )
+  }
+  <ul class="chips" aria-label="Technologies">
+    {shownTech.map((t) => <li class="chip">{t}</li>)}
+    {hiddenTech > 0 && <li class="chip chip-more">+{hiddenTech}</li>}
+  </ul>
+  <span class="work-more" aria-hidden="true">
+    Read the case study <Icon name="arrow-right" size={16} />
+  </span>
+</article>

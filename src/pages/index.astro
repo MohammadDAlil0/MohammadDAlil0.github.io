@@ -1,0 +1,214 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Icon from '../components/Icon.astro';
+import { profile } from '../data/profile';
+import { emphasize } from '../lib/text';
+
+const work = (await getCollection('work', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <p class="hero-kicker"><span class="pulse" aria-hidden="true"></span>{profile.kicker}</p>
+      <h1 id="hero-title">{profile.name}</h1>
+      <p class="hero-blurb" set:html={emphasize(profile.blurb)} />
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">See my work <Icon name="arrow-right" size={16} /></a>
+        <a class="btn" href={profile.links.github} target="_blank" rel="me noopener">
+          <Icon name="github" size={16} />GitHub
+        </a>
+        <a class="btn" href={profile.links.linkedin} target="_blank" rel="me noopener">
+          <Icon name="linkedin" size={17} />LinkedIn
+        </a>
+        <a class="btn" href={`mailto:${profile.email}`}><Icon name="mail" size={17} />Email</a>
+        {
+          profile.cv && (
+            <a class="btn" href={profile.cv}>
+              <Icon name="file" size={17} />
+              CV
+            </a>
+          )
+        }
+      </div>
+      {
+        profile.stats.length > 0 && (
+          <dl class="stats">
+            {profile.stats.map((stat) => (
+              <div class="stat">
+                <dt>{stat.label}</dt>
+                <dd>{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">01 · Selected work</p>
+        <h2 class="section-title" id="work-title">What I've built at noon</h2>
+        <p class="section-lead">
+          The larger projects I drove or contributed to heavily, from search infrastructure to ML pipelines. Each card
+          opens a short case study: what I built, how it works, and who else was involved.
+        </p>
+      </div>
+      <div class="work-grid">
+        {work.map((entry, i) => <WorkCard entry={entry} lead={i === 0} />)}
+      </div>
+    </div>
+  </section>
+
+  {
+    profile.otherWork.length > 0 && (
+      <section class="section" id="more" aria-labelledby="more-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">02 · Also at noon</p>
+            <h2 class="section-title" id="more-title">
+              Smaller projects and everyday work
+            </h2>
+          </div>
+          <ul class="more-grid">
+            {profile.otherWork.map((item) => (
+              <li class="more-item">
+                <h3>{item.title}</h3>
+                <p set:html={emphasize(item.detail)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="timeline" aria-labelledby="timeline-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">03 · Timeline</p>
+        <h2 class="section-title" id="timeline-title">My time at noon</h2>
+      </div>
+      <ol class="timeline">
+        {
+          profile.timeline.map((item) => (
+            <li class:list={{ 'is-current': item.current }}>
+              <time>{item.date}</time>
+              <div>
+                <h3>{item.title}</h3>
+                {item.detail && <p set:html={emphasize(item.detail)} />}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">04 · Toolbox</p>
+        <h2 class="section-title" id="skills-title">What I work with</h2>
+      </div>
+      <div class="skills">
+        {
+          profile.skills.map((group) => (
+            <div class="skill-group">
+              <h3>{group.group}</h3>
+              <ul class="chips">
+                {group.items.map((item) => (
+                  <li class="chip">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">05 · About</p>
+        <h2 class="section-title" id="about-title">A bit about me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          {profile.about.map((paragraph) => <p set:html={emphasize(paragraph)} />)}
+        </div>
+        <div>
+          <h3 class="facts-title">Competitive programming</h3>
+          <ul class="facts">
+            {
+              profile.achievements.map((fact) => (
+                <li class="fact">
+                  <span class="fact-icon">
+                    <Icon name={fact.icon} size={17} />
+                  </span>
+                  <div>
+                    <p class="fact-title">
+                      {fact.href ? (
+                        <a href={fact.href} target="_blank" rel="noopener">
+                          {fact.title}
+                        </a>
+                      ) : (
+                        fact.title
+                      )}
+                    </p>
+                    {fact.detail && <p class="fact-sub">{fact.detail}</p>}
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <h3 class="facts-title">Before noon</h3>
+          <ul class="facts">
+            {
+              profile.background.map((fact) => (
+                <li class="fact">
+                  <span class="fact-icon">
+                    <Icon name={fact.icon} size={17} />
+                  </span>
+                  <div>
+                    <p class="fact-title">{fact.title}</p>
+                    {fact.detail && <p class="fact-sub">{fact.detail}</p>}
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-card">
+        <p class="eyebrow">06 · Contact</p>
+        <h2 id="contact-title">Let's talk search, ranking and ML infrastructure.</h2>
+        <p>
+          I'm always happy to compare notes on retrieval, embeddings, data pipelines or backend migrations. The
+          fastest way to reach me is email.
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}><Icon name="mail" size={17} />{profile.email}</a>
+          <a class="btn" href={profile.links.linkedin} target="_blank" rel="me noopener">
+            <Icon name="linkedin" size={17} />LinkedIn
+          </a>
+          <a class="btn" href={profile.links.github} target="_blank" rel="me noopener">
+            <Icon name="github" size={16} />GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

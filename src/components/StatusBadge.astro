@@ -1,0 +1,15 @@
+---
+interface Props {
+  status: string;
+}
+
+const { status } = Astro.props;
+const lower = status.toLowerCase();
+const kind = /production|shipped|live|released/.test(lower)
+  ? 'live'
+  : /progress|rolling|ongoing|building/.test(lower)
+    ? 'progress'
+    : 'other';
+---
+
+<span class:list={['badge', { 'badge-live': kind === 'live', 'badge-progress': kind === 'progress' }]}>{status}</span>

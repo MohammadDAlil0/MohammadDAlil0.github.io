@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page not found">
+  <section class="not-found">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1>This page doesn't exist.</h1>
+      <p>The link may be old, or the page moved.</p>
+      <a class="btn btn-primary" href="/"><Icon name="arrow-left" size={16} /> Back home</a>
+    </div>
+  </section>
+</Base>

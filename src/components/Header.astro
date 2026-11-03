@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+
+const onHome = Astro.url.pathname === '/';
+const prefix = onHome ? '' : '/';
+const nav = [
+  { href: `${prefix}#work`, label: 'Work' },
+  { href: `${prefix}#timeline`, label: 'Timeline' },
+  { href: `${prefix}#skills`, label: 'Skills' },
+  { href: `${prefix}#about`, label: 'About' },
+];
+const initials = profile.name
+  .split(' ')
+  .filter((part) => part.length > 0)
+  .map((part) => part[0])
+  .filter((_, i, all) => i === 0 || i === all.length - 1)
+  .join('');
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${profile.name}, home`}>
+      <span class="brand-mark" aria-hidden="true">{initials}</span>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-small" href={`${prefix}#contact`}>Contact</a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch light or dark theme" data-theme-toggle>
+        <Icon name="sun" class="icon-sun" size={17} />
+        <Icon name="moon" class="icon-moon" size={17} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector('[data-theme-toggle]');
+  button?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const current =
+      root.dataset.theme ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage can be blocked (private mode); the toggle still works for this page view.
+    }
+  });
+</script>
