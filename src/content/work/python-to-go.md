@@ -1,7 +1,7 @@
 ---
 title: Porting the catalog API from Python to Go
 summary: One of several engineers moving Namshi's catalog API from a Python monolith to a new Go service. I ported the text-search integration, carousels, filter panels and the model inputs for personalised re-ranking, added a shared facets cache, and triaged response differences on the endpoints I ported until each was fixed or explained.
-period: Sep 2026 – Nov 2026
+period: Sep 2026 – present
 role: Core contributor
 status: Shipped
 order: 3

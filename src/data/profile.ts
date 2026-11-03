@@ -121,9 +121,14 @@ export const profile = {
     },
     {
       date: 'Nov 2026',
-      title: 'Now',
+      title: 'Filter counts in Go',
       detail:
-        'Latest Go work: listing pages fetch products and filter counts as two queries in one round trip, and cache the filter counts across sorts and pages.',
+        'Listing pages fetch products and filter counts as two queries in one round trip, and cache the filter counts across sorts and pages.',
+    },
+    {
+      date: 'Now',
+      title: 'Catalog API in Go',
+      detail: 'Porting catalog endpoints from Python to the new Go service with the team, and checking that their responses match the Python ones, field by field.',
       current: true,
     },
   ] as TimelineItem[],
