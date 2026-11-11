@@ -1,7 +1,7 @@
 ---
 title: Embedding pipelines on Vertex AI
 summary: I rebuilt the two GPU jobs that turn products and search queries into vectors as Vertex AI pipelines that request a GPU only when there is work, with memory profiles per GPU type, record-for-record tests against the old job, and a health dashboard for both.
-period: Jul 2026 – Oct 2026
+period: Jul 2026 – Nov 2026
 role: Primary author (team project)
 status: Scheduled in production
 order: 4
@@ -14,6 +14,7 @@ flow:
   - Mark done
 impact:
   - Put both pipelines on twice-daily production schedules in October 2026.
+  - Removed the old GPU CronJobs in November 2026, along with the code that only they used, after the pipelines took over.
   - Verified new records against a live run of the old job on 15 edge-case products. Attribute cells and BigQuery output matched byte for byte, and embeddings were identical apart from a retired field.
   - Benchmarked 24.3 products per second on an A100 80GB and 37.4 on an H100, and traced the limit to the host CPU.
   - Built the embeddings health dashboard, with per-stage status, backlog charts, a drain estimate and BigQuery cost guards.
