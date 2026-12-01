@@ -1,6 +1,7 @@
 ---
 title: Multimodal product embeddings, from prototype to GPU pipeline
 summary: Each product gets one vector (an embedding) computed from its text and images by an open vision-language model, used for similar-product recommendations and vector search. I prototyped the approach, started the service that produces the vectors, and co-built the production GPU pipeline.
+description: One vector per product from its text and images, for similar items and vector search. I prototyped it, started the service and co-built the GPU pipeline.
 period: Feb 2026 – Oct 2026
 role: Prototyped, started and co-built
 status: Shipped

@@ -24,10 +24,10 @@ interface Props {
 
 const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
-const { title, summary, period, role, status, flow, impact, tech } = entry.data;
+const { title, summary, description, period, role, status, flow, impact, tech } = entry.data;
 ---
 
-<Base title={title} description={summary} type="article">
+<Base title={title} description={description ?? summary} type="article">
   <section class="case-hero">
     <div class="container">
       <a class="back" href="/#work"><Icon name="arrow-left" size={16} /> All work</a>

@@ -10,6 +10,8 @@ const work = defineCollection({
     title: z.string(),
     // One or two sentences shown on the home page card.
     summary: z.string(),
+    // Optional short version for search results and link previews (at most 155 characters).
+    description: z.string().max(155).optional(),
     // e.g. "Mar 2026 – Oct 2026"
     period: z.string(),
     // e.g. "Designed and built"

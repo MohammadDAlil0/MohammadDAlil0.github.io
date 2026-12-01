@@ -1,6 +1,7 @@
 ---
 title: Moving listing pages from Solr to Elasticsearch
 summary: I moved Namshi's category, brand and campaign listing pages from Solr to Elasticsearch without changing the API's response format. I designed the product index, wrote the Elasticsearch query engine for those pages, and rolled it out in stages behind an A/B experiment and a kill switch.
+description: "Namshi's listing pages moved from Solr to Elasticsearch with an unchanged API. I designed the index, wrote the query engine and rolled it out in stages."
 period: May 2026 – Aug 2026
 role: Primary engineer, end to end
 status: Shipped

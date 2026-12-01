@@ -1,6 +1,7 @@
 ---
 title: Porting the catalog API from Python to Go
 summary: One of several engineers moving Namshi's catalog API from a Python monolith to a new Go service. I ported the text-search integration, carousels, filter panels and the model inputs for personalised re-ranking, added a shared facets cache, and triaged response differences on the endpoints I ported until each was fixed or explained.
+description: "Moving Namshi's catalog API from Python to Go with the team. I ported text search, carousels, filter panels and ranking inputs, and added a facets cache."
 period: Sep 2026 – present
 role: Core contributor
 status: Shipped
@@ -16,7 +17,7 @@ impact:
   - Replaced a temporary Elasticsearch stand-in with a full Go port of the managed text-search integration.
   - Verified the late-October listing-page fixes by live replay against Python, with zero product-URL mismatches across about 20,000 replayed cards.
   - Fixed parity bugs on both sides, including five merged fixes to the Python service.
-  - Wrote eight merged Go pull requests, about 3,600 lines of production Go and 3,300 lines of tests.
+  - Wrote nine merged Go pull requests, about 3,600 lines of production Go and 3,400 lines of tests.
 tech:
   - Go
   - Fiber
@@ -54,6 +55,9 @@ Elasticsearch nondeterminism, cache timing and Python's own bugs all looked like
 - **Hits and facets split.** Each listing-page call became a hits body and a facets body in one `_msearch` (the design
   I had built in Python earlier), behind a new Redis facets cache that ignores sort and page. Facet failures never
   block products, and partial facets are never cached.
+- **Search totals.** Text searches served by Elasticsearch take their result count from an exact count body in the
+  same multi-search request, with the shopper's filters applied and a cap at the result window, so pages stop at that count. A
+  failed count falls back to the facets body's total.
 - **Parity triage.** BigQuery analyses and live replays of captured requests, then a decision for every difference on
   my endpoints: fix Go, fix Python, or record it as accepted with a reason.
 

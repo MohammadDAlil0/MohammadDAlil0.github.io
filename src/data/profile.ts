@@ -39,7 +39,7 @@ export const profile = {
   kicker: 'Software Engineer at noon · Search & Discovery',
   // Used by search engines and link previews.
   description:
-    'Software engineer at noon working on search and discovery for Namshi: Elasticsearch, multimodal embeddings on GPUs, and the Python-to-Go catalog migration. ICPC World Finalist.',
+    'Software engineer at noon on Namshi search and discovery: Elasticsearch, GPU embedding pipelines and the Python-to-Go catalog port. ICPC World Finalist.',
   // The sentence under your name.
   blurb:
     'I work on the systems that decide which products **Namshi** shoppers see. I drove the move of listing pages **from Solr to Elasticsearch**, built the **GPU pipelines** that turn products and search queries into embeddings, and now help port the catalog API **from Python to Go**.',
@@ -161,7 +161,7 @@ export const profile = {
     },
     {
       title: 'Code review',
-      detail: 'Reviewed 34 pull requests from seven teammates across five repositories.',
+      detail: 'Reviewed 40+ pull requests from seven teammates across five repositories.',
     },
   ] as Contribution[],
 

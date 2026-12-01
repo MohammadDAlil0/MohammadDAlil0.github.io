@@ -3,6 +3,8 @@
 # The file name becomes the URL: /work/my-new-project/
 title: Short, plain-English title
 summary: One or two sentences on what it is and why it mattered.
+# Optional: a shorter summary (at most 155 characters) for search results and link previews.
+description: One short sentence for search results.
 period: Jan 2027 – Mar 2027
 role: Designed and built
 status: In production

@@ -1,6 +1,7 @@
 ---
 title: Similar-products recommendations on multimodal vectors
 summary: The "similar items" carousels on Namshi product pages moved from a hybrid keyword-and-vector service to search on one multimodal embedding, then from Python to Go. I was the main developer of the vector serving path and wrote the Go port.
+description: "Namshi's similar-items carousels moved to one multimodal embedding, then to Go. I was the main developer of the vector serving path and wrote the Go port."
 period: Nov 2025 – Sep 2026
 role: Contributor, then main developer
 status: Shipped

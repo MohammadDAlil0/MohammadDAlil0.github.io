@@ -1,6 +1,7 @@
 ---
 title: Embedding pipelines on Vertex AI
 summary: I rebuilt the two GPU jobs that turn products and search queries into vectors as Vertex AI pipelines that request a GPU only when there is work, with memory profiles per GPU type, record-for-record tests against the old job, and a health dashboard for both.
+description: I rebuilt the two GPU jobs that turn products and search queries into vectors as Vertex AI pipelines that request a GPU only when there is work.
 period: Jul 2026 – Nov 2026
 role: Primary author (team project)
 status: Scheduled in production

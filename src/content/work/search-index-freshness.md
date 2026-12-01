@@ -1,6 +1,7 @@
 ---
 title: Keeping the search index fresh under load
 summary: Ranking scores change in bursts several times a day, and every change used to rebuild a whole search document. I built a paced, score-only update path for them, plus two indexing fixes, bounding reads to stop batch redelivery and tagging markets only where a product can be sold.
+description: I built a paced, score-only update path for ranking scores that change in bursts, plus fixes for batch redelivery and market tagging in the search index.
 period: Sep 2026 – Oct 2026
 role: Built the score consumer and both fixes
 status: Shipped
