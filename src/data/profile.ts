@@ -128,7 +128,7 @@ export const profile = {
     {
       date: 'Now',
       title: 'Catalog API in Go',
-      detail: 'Porting catalog endpoints from Python to the new Go service with the team, and checking that their responses match the Python ones, field by field.',
+      detail: 'Porting catalog endpoints from Python to the new Go service with the team.',
       current: true,
     },
   ] as TimelineItem[],

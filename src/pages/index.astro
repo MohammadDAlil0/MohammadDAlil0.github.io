@@ -9,9 +9,34 @@ import { emphasize } from '../lib/text';
 const work = (await getCollection('work', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order,
 );
+
+// Structured data for search engines: who the site is about and where else they are.
+const site = new URL('/', Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site}#person`,
+      name: profile.name,
+      jobTitle: profile.role,
+      worksFor: { '@type': 'Organization', name: profile.company },
+      url: site,
+      sameAs: Object.values(profile.links),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}#website`,
+      url: site,
+      name: profile.name,
+      description: profile.description,
+      author: { '@id': `${site}#person` },
+    },
+  ],
+};
 ---
 
-<Base>
+<Base jsonLd={jsonLd}>
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
       <p class="hero-kicker"><span class="pulse" aria-hidden="true"></span>{profile.kicker}</p>
